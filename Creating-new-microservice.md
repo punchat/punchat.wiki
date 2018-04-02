@@ -78,7 +78,7 @@ EXPOSE !PORT!
 ```
 ## 6. Add corresponding lines into docker-compose.yml
 ```yml
-id:
+!NAME!:
   image: punchat/!NAME!
   container_name: punchat_!NAME!
   restart: always
