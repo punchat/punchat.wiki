@@ -66,7 +66,7 @@
     <version>${punchat.ms.version}</version>
 </dependency>
 ```
-## Add Dockerfile
+## 5. Add Dockerfile
 ```Dockerfile
 FROM openjdk:8-jre-alpine
 
@@ -76,3 +76,22 @@ ENTRYPOINT ["/usr/bin/java", "-Djava.security.egd=file:/dev/./urandom", "-Xmx200
 
 EXPOSE !PORT!
 ```
+## 6. Add corresponding lines into docker-compose.yml
+```yml
+id:
+  image: punchat/!NAME!
+  container_name: punchat_!NAME!
+  restart: always
+  environment:
+    PORT: !PORT!
+  ports:
+    - !PORT!:!PORT!
+```
+## 7. Put required props into application.yml
+```
+spring:
+  application:
+    name: !NAME!
+```
+## 8. Update configurations (config repo) - create yml config file with name of your spring application
+## 9. Make sure that all tests are green and build is success (see "How to test" wiki docs)
