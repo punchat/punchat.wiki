@@ -1,1 +1,1 @@
-![](https://drive.google.com/open?id=1BGn3QMfZDJAXTixRyrH9jVVooszWZw31)
+![](https://github.com/punchat/docs/blob/master/images/diagrams/db/messaging-service/messaging.PNG)
