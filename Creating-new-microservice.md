@@ -11,19 +11,19 @@
 ```
 ## 3. Add build section with plugins
 ```xml
-    <build>
-        <finalName>!NAME</finalName>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-            <plugin>
-                <groupId>com.spotify</groupId>
-                <artifactId>dockerfile-maven-plugin</artifactId>
-            </plugin>
-        </plugins>
-    </build>
+<build>
+    <finalName>!NAME</finalName>
+    <plugins>
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+        </plugin>
+        <plugin>
+            <groupId>com.spotify</groupId>
+            <artifactId>dockerfile-maven-plugin</artifactId>
+        </plugin>
+    </plugins>
+</build>
 ```
 ## 4. Probably you will need following dependencies:
 ### To automatically connect to discovery and config server add:
