@@ -1,2 +1,2 @@
-Out dated!
+Outdated!
 ![](https://github.com/punchat/docs/blob/master/images/diagrams/db/messaging-service/messaging.PNG)
