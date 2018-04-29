@@ -12,7 +12,7 @@
 ## 3. Add build section with plugins
 ```xml
 <build>
-    <finalName>!NAME</finalName>
+    <finalName>!NAME!</finalName>
     <plugins>
         <plugin>
             <groupId>org.springframework.boot</groupId>
@@ -63,19 +63,25 @@ ENTRYPOINT ["/usr/bin/java", "-Dspring.profiles.active=registration-first", "-Dj
 ## 6. Add corresponding lines into docker-compose.yml
 ```yml
 !NAME!:
-  image: punchat/!NAME!
-  container_name: punchat_!NAME!
-  restart: always
-  environment:
-    PORT: !PORT!
-  ports:
-    - !PORT!:!PORT!
+    image: punchat/!NAME!
+    container_name: punchat_!NAME!
+    restart: always
+    environment:
+      PORT: ${!NAME!_PORT}
+    expose:
+      - "${!NAME!_PORT}"
+    ports:
+      - 8678:${!NAME!_PORT}
 ```
-## 7. Put required props into application.yml
+## 7. Add enviroment variable into .env file
 ```
+!NAME!_PORT=!PORT!
+```
+## 8. Put required props into application.yml
+```yml
 spring:
   application:
-    name: !NAME!
+    name: ${appName:!NAME!}
 ```
-## 8. Update configurations (config repo) - create yml config file with name of your spring application
-## 9. Make sure that all tests are green and build is success (see "How to test" wiki docs)
+## 9. Update configurations (config repo) - create yml config file with name of your spring application
+## 10. Make sure that all tests are green and build is success (see "How to test" wiki docs)
