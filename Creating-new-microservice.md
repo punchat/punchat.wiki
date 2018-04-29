@@ -53,12 +53,12 @@
 ## 5. Add Dockerfile
 ```Dockerfile
 FROM openjdk:8-jre-alpine
+MAINTAINER Aleksey Kobzev <a.kobzev@aol.com>
 
 ARG JAR_FILE
 ADD ${JAR_FILE} app.jar
-ENTRYPOINT ["/usr/bin/java", "-Djava.security.egd=file:/dev/./urandom", "-Xmx200m", "-jar", "app.jar"]
 
-EXPOSE !PORT!
+ENTRYPOINT ["/usr/bin/java", "-Dspring.profiles.active=registration-first", "-Djava.security.egd=file:/dev/./urandom", "-Xmx200m", "-jar", "app.jar"]
 ```
 ## 6. Add corresponding lines into docker-compose.yml
 ```yml
