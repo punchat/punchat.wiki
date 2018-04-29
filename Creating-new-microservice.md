@@ -34,7 +34,7 @@
     <version>${punchat.ms.version}</version>
 </dependency>
 ```
-### To add some web features such as validation errors handling add:
+### To add some web features such as validation errors (and swagger soon) handling add:
 ```xml
 <dependency>
     <groupId>com.github.punchat</groupId>
@@ -53,7 +53,6 @@
 ## 5. Add Dockerfile
 ```Dockerfile
 FROM openjdk:8-jre-alpine
-MAINTAINER Aleksey Kobzev <a.kobzev@aol.com>
 
 ARG JAR_FILE
 ADD ${JAR_FILE} app.jar
@@ -83,5 +82,18 @@ spring:
   application:
     name: ${appName:!NAME!}
 ```
-## 9. Update configurations (config repo) - create yml config file with name of your spring application
-## 10. Make sure that all tests are green and build is success (see "How to test" wiki docs)
+## 9. Don't forget to update uaa service config (config repo). You should add following lines to let uaa know about your microservice credentials. And after that you should restart uaa.
+```yml
+uaa:
+  clients:
+    ...
+    -
+      client-id: ${!NAME!_SERVICE_CLIENT_ID:id}
+      client-secret: ${!NAME!_SERVICE_CLIENT_SECRET:pass}
+      scopes:
+        - server
+      grant-types:
+        - client_credentials
+```
+## 10. Update configurations (config repo) - create yml config file with name of your spring application
+## 11. Make sure that all tests are green and build is success (see "How to test" wiki docs)
