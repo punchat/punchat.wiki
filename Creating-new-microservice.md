@@ -97,3 +97,5 @@ uaa:
 ```
 ## 10. Update configurations (config repo) - create yml config file with name of your spring application
 ## 11. Make sure that all tests are green and build is success (see "How to test" wiki docs)
+## 12. Write nomad job specification
+## 13. Allow health checks
